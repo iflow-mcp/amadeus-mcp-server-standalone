@@ -1,9 +1,8 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-const Amadeus = require('amadeus');
+import Amadeus from 'amadeus';
 import dotenv from 'dotenv';
-// Use require instead of import for node-cache
-const NodeCache = require('node-cache');
+import NodeCache from 'node-cache';
 
 // Define a type for our cache to make TypeScript happy
 type TypedCache = {
@@ -21,8 +20,6 @@ if (process.env.AMADEUS_CLIENT_ID && process.env.AMADEUS_CLIENT_SECRET) {
     clientId: process.env.AMADEUS_CLIENT_ID,
     clientSecret: process.env.AMADEUS_CLIENT_SECRET,
   });
-} else {
-  console.error('Warning: Amadeus credentials not found in environment variables');
 }
 
 // Create MCP server - FIXED VERSION
@@ -90,10 +87,8 @@ export async function main() {
   console.error('Amadeus Flight MCP Server running');
 }
 
-// Only run main if this file is being run directly
-if (require.main === module) {
-  main().catch((error: unknown) => {
-    console.error('Fatal error:', error);
-    process.exit(1);
-  });
-}
+// Auto-start when run as main module
+main().catch((error: unknown) => {
+  console.error('Fatal error:', error);
+  process.exit(1);
+});
